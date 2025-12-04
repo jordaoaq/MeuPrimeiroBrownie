@@ -192,19 +192,19 @@ Contribuições são bem-vindas! Sinta-se à vontade para:
 
 Interface acolhedora com instruções claras e botão de início.
 
-![Tela Inicial](src/assets/screenshots/meuprimeirobrownie_titulo.png)
+<img src="src/assets/screenshots/meuprimeirobrownie_titulo.png" width="70%" alt="Tela Inicial">
 
 ### Configurações de Receita
 
 Receita de brownie editável, salva localmente.
 
-![Configurações de Receita](src/assets/screenshots/meuprimeirobrownie_receita.png)
+<img src="src/assets/screenshots/meuprimeirobrownie_receita.png" width="70%" alt="Configurações de Receita">
 
 ### Brownie Pronto!
 
 Mensagem de conclusão com dica para desenformar.
 
-![Brownie Pronto](src/assets/screenshots/meuprimeirobrownie_pronto.png)
+<img src="src/assets/screenshots/meuprimeirobrownie_pronto.png" width="70%" alt="Brownie Pronto">
 
 ---
 
