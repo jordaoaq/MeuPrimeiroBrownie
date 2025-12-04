@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MeuPrimeiroBrownie</title>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="src/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- ========================================
+         CONTROLES DA JANELA
+         ======================================== -->
+
+    <!-- Botão para fechar o aplicativo (janela sem moldura) -->
+    <button
+      id="close-btn"
+      class="window-control"
+      aria-label="Fechar aplicativo"
+      title="Fechar"
+    >
+      &times;
+    </button>
+
+    <!-- Ícone de configurações -->
+    <button
+      id="settings-icon"
+      class="fa fa-cog"
+      aria-label="Abrir configurações"
+      title="Configurações"
+    ></button>
+
+    <!-- ========================================
+         TELA 1: TÍTULO E BOAS-VINDAS
+         ======================================== -->
+    <main
+      id="tela-titulo"
+      class="tela visivel"
+      role="main"
+      aria-label="Tela inicial"
+    >
+      <h1>MeuPrimeiroBrownie! 🍫</h1>
+      <p class="titulo">Doce com sabor de carinho.</p>
+
+      <button id="start-btn" aria-label="Começar a fazer brownie">
+        Começar!
+      </button>
+
+      <!-- Observações importantes -->
+      <p class="titulo">
+        <br /><br />
+        <strong>OBS:</strong><br />
+        1- Misture os ingredientes secos<br />
+        e molhados separadamente.<br />
+        <br />
+        2- Mantenha o forno a 180º.
+      </p>
+    </main>
+
+    <!-- ========================================
+         TELA 2: CHECKLIST DE INGREDIENTES
+         ======================================== -->
+    <section
+      id="tela-ingredientes"
+      class="tela"
+      role="region"
+      aria-label="Lista de ingredientes"
+    >
+      <h2>Checklist de Ingredientes</h2>
+
+      <!-- Lista de ingredientes será preenchida dinamicamente pelo JavaScript -->
+      <ul
+        id="ingredient-list"
+        role="list"
+        aria-label="Ingredientes necessários"
+      ></ul>
+
+      <button id="to-timer-btn" aria-label="Ir para o timer do forno">
+        Para o forno!
+      </button>
+    </section>
+
+    <!-- ========================================
+         TELA 3: TIMER DO FORNO
+         ======================================== -->
+    <section
+      id="tela-timer"
+      class="tela"
+      role="region"
+      aria-label="Timer do forno"
+    >
+      <h2 id="assando-title">Assando...</h2>
+
+      <!-- Display do timer -->
+      <div
+        id="timer-display"
+        role="timer"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        00:00
+      </div>
+
+      <button id="finish-btn" aria-label="Finalizar e ver resultado">
+        O cheiro está incrível!
+      </button>
+    </section>
+
+    <!-- ========================================
+         TELA 4: BROWNIE PRONTO
+         ======================================== -->
+    <section
+      id="tela-final"
+      class="tela"
+      role="region"
+      aria-label="Brownie finalizado"
+    >
+      <h2>Brownie Pronto!</h2>
+      <p class="titulo">
+        <small
+          >Espere esfriar para desenformar.<br />...ou coma quente mesmo
+          🤫</small
+        >
+      </p>
+
+      <button id="restart-btn" aria-label="Início">Fazer de novo</button>
+    </section>
+
+    <!-- ========================================
+         MODAL: CONFIGURAÇÕES DA RECEITA
+         ======================================== -->
+    <div
+      id="settings-modal"
+      class="modal"
+      role="dialog"
+      aria-labelledby="settings-title"
+      aria-modal="true"
+    >
+      <div class="modal-content">
+        <h2 id="settings-title" class="titulo_escuro">
+          Configurações da Receita
+        </h2>
+
+        <!-- Formulário de ingredientes (preenchido dinamicamente) -->
+        <div
+          id="settings-form"
+          role="form"
+          aria-label="Formulário de edição de ingredientes"
+        ></div>
+
+        <!-- Campo de tempo de forno -->
+        <label for="baking-time-input"> Tempo de Forno (minutos): </label>
+        <input
+          type="number"
+          id="baking-time-input"
+          min="1"
+          max="120"
+          aria-label="Tempo de forno em minutos"
+          aria-required="true"
+        />
+
+        <button
+          id="save-settings-btn"
+          aria-label="Salvar alterações da receita"
+        >
+          Salvar alterações
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================
+         MODAL: CONFIRMAÇÃO DE SUCESSO
+         ======================================== -->
+    <div
+      id="success-modal"
+      class="modal"
+      role="dialog"
+      aria-labelledby="success-title"
+      aria-modal="true"
+    >
+      <div class="modal-content success">
+        <h2 id="success-title" class="titulo_escuro">Sucesso!</h2>
+        <p>Sua receita foi atualizada com sucesso! 🎉</p>
+
+        <button id="close-success-btn" aria-label="Fechar mensagem de sucesso">
+          OK
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================
+         RECURSOS DE ÁUDIO
+         ======================================== -->
+    <!-- Som de alarme quando o timer terminar -->
+    <audio
+      id="som-alarme"
+      src="./src/assets/som-alarme.mp3"
+      preload="auto"
+      aria-label="Som de alarme do timer"
+    ></audio>
+
+    <!-- ========================================
+         SCRIPTS
+         ======================================== -->
+    <script src="src/renderer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,599 @@
+/**
+ * ============================================================================
+ * STYLE.CSS - ESTILOS DO APLICATIVO BROWNIE
+ * ============================================================================
+ * 
+ * Este arquivo contém todos os estilos visuais do aplicativo.
+ * Organizado em seções para facilitar manutenção e navegação.
+ */
+
+/* ============================================================================
+   VARIÁVEIS CSS (Custom Properties)
+   ============================================================================
+   Centraliza cores, tamanhos e outros valores reutilizáveis
+*/
+:root {
+  /* Paleta de Cores - Tons de Marrom (tema brownie) */
+  --color-brown-dark: #5d4037; /* Marrom escuro - texto e botões */
+  --color-brown-medium: #8d6e63; /* Marrom médio - hover */
+  --color-brown-light: #a1887f; /* Marrom claro - botões principais */
+  --color-brown-accent: #6d4c41; /* Marrom para acentos (checkboxes) */
+
+  /* Cores Neutras */
+  --color-white: #ffffff;
+  --color-light-gray: #c9c9c9;
+  --color-off-white: #fefefe;
+
+  /* Cores de Feedback */
+  --color-success-bg: #e8f5e9;
+  --color-success-border: #5d4037;
+
+  /* Tamanhos de Fonte */
+  --font-size-small: 1em;
+  --font-size-medium: 1.2em;
+  --font-size-large: 2em;
+  --font-size-xlarge: 2.5em;
+  --font-size-timer: 5em;
+
+  /* Espaçamentos */
+  --spacing-small: 10px;
+  --spacing-medium: 20px;
+  --spacing-large: 30px;
+
+  /* Bordas */
+  --border-radius-small: 8px;
+  --border-radius-medium: 16px;
+
+  /* Transições */
+  --transition-fast: 0.2s;
+  --transition-normal: 0.3s;
+  --transition-slow: 0.5s;
+
+  /* Sombras */
+  --shadow-text: 1px 1px 3px rgba(0, 0, 0, 0.7);
+  --shadow-modal: 0 4px 24px rgba(0, 0, 0, 0.12);
+  --shadow-success: 0 4px 24px rgba(76, 175, 80, 0.15);
+}
+
+/* ============================================================================
+   RESET E CONFIGURAÇÕES GLOBAIS
+   ============================================================================ */
+
+/**
+ * Estilos do body:
+ * - Define a fonte padrão (Fredoka)
+ * - Centraliza o conteúdo
+ * - Adiciona imagem de fundo
+ * - Permite arrastar a janela (Electron frameless window)
+ */
+body {
+  /* Permite arrastar a janela sem moldura */
+  -webkit-app-region: drag;
+
+  /* Tipografia */
+  font-family: "Fredoka", sans-serif;
+
+  /* Layout centralizado */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  text-align: center;
+  overflow: hidden;
+
+  /* Imagem de fundo */
+  background-image: url("./assets/brownie-background.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/**
+ * Elementos interativos não devem arrastar a janela.
+ * Isso permite que botões, inputs e links funcionem normalmente.
+ */
+button,
+input,
+a,
+.window-control,
+#settings-icon {
+  -webkit-app-region: no-drag;
+}
+
+/* ============================================================================
+   TIPOGRAFIA
+   ============================================================================ */
+
+h1 {
+  font-size: var(--font-size-xlarge);
+  color: var(--color-light-gray);
+  margin: var(--spacing-medium) 0;
+}
+
+h2 {
+  font-size: var(--font-size-large);
+  color: var(--color-light-gray);
+  margin: var(--spacing-medium) 0;
+}
+
+.titulo {
+  margin-top: -20px;
+  color: var(--color-light-gray);
+  line-height: 1.6;
+}
+
+.titulo_escuro {
+  color: var(--color-brown-dark);
+}
+
+/* ============================================================================
+   SISTEMA DE NAVEGAÇÃO ENTRE TELAS
+   ============================================================================ */
+
+/**
+ * Por padrão, todas as telas ficam escondidas.
+ * Apenas a tela com a classe 'visivel' será exibida.
+ */
+.tela {
+  display: none;
+}
+
+.tela.visivel {
+  display: block;
+  animation: fadeIn var(--transition-slow);
+}
+
+/**
+ * Animação de entrada suave para as telas
+ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ============================================================================
+   BOTÕES
+   ============================================================================ */
+
+/**
+ * Estilo padrão para todos os botões do aplicativo
+ */
+button {
+  background-color: var(--color-brown-light);
+  color: var(--color-white);
+  border: none;
+  padding: 12px var(--spacing-large);
+  font-size: var(--font-size-medium);
+  font-family: "Fredoka", sans-serif;
+  border-radius: var(--border-radius-small);
+  cursor: pointer;
+  transition: background-color var(--transition-normal);
+  line-height: 1.2;
+}
+
+/**
+ * Efeito hover nos botões
+ */
+button:hover {
+  background-color: var(--color-brown-medium);
+}
+
+/**
+ * Estado de foco para acessibilidade (navegação por teclado)
+ */
+button:focus {
+  outline: 2px solid var(--color-brown-dark);
+  outline-offset: 2px;
+}
+
+/**
+ * Botão "Começar!" - Centralizado entre subtítulo e observações
+ */
+#start-btn {
+  margin-top: var(--spacing-large);
+}
+
+/* ============================================================================
+   LISTA DE INGREDIENTES
+   ============================================================================ */
+
+#ingredient-list {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+  display: inline-block;
+  margin-top: var(--spacing-small);
+  margin-bottom: var(--spacing-medium);
+  width: auto;
+  max-width: 90%;
+}
+
+#ingredient-list li {
+  font-size: var(--font-size-medium);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/**
+ * Checkboxes dos ingredientes
+ */
+#ingredient-list input[type="checkbox"] {
+  margin-right: var(--spacing-small);
+  transform: scale(1.2);
+  accent-color: var(--color-brown-accent);
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  flex-shrink: 0; /* Impede que o checkbox encolha */
+}
+
+/**
+ * Labels dos ingredientes com sombra para melhor legibilidade
+ */
+#ingredient-list label {
+  color: var(--color-white);
+  text-shadow: var(--shadow-text);
+  cursor: pointer;
+  flex: 1; /* Ocupa o espaço restante */
+}
+
+/**
+ * Botão "Para o forno!" - Centralizado abaixo da lista
+ */
+#to-timer-btn {
+  display: block;
+  margin: 0 auto 0 auto;
+  clear: both;
+  padding: 8px 30px;
+}
+
+/* ============================================================================
+   TIMER
+   ============================================================================ */
+
+/**
+ * Display grande do timer
+ */
+#timer-display {
+  font-size: var(--font-size-timer);
+  font-weight: bold;
+  margin: var(--spacing-medium);
+  color: var(--color-light-gray);
+}
+
+/**
+ * Botão de finalizar (inicialmente escondido)
+ */
+#finish-btn {
+  display: none;
+  margin-top: var(--spacing-medium);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ============================================================================
+   CONTROLES DA JANELA
+   ============================================================================ */
+
+/**
+ * Botão de fechar (X) no canto superior esquerdo
+ */
+.window-control {
+  position: absolute;
+  top: 2px;
+  left: var(--spacing-medium);
+  font-size: 50px;
+  color: var(--color-off-white);
+  cursor: pointer;
+  font-family: "Fredoka", sans-serif;
+  -webkit-app-region: no-drag;
+  background: none;
+  background-color: transparent !important;
+  border: none;
+  border: 0 !important;
+  padding: 0;
+  margin: 0;
+  transition: color var(--transition-fast);
+  /* Remove completamente qualquer outline */
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent;
+  /* Remove qualquer efeito de seleção */
+  user-select: none;
+  -webkit-user-select: none;
+  /* Remove qualquer backdrop ou filtro */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.window-control:hover {
+  color: var(--color-brown-light);
+  outline: none !important;
+  box-shadow: none !important;
+  background: none !important;
+  background-color: transparent !important;
+  border: none !important;
+}
+
+.window-control:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  background: none !important;
+  background-color: transparent !important;
+  border: none !important;
+}
+
+.window-control:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  background: none !important;
+  background-color: transparent !important;
+  border: none !important;
+}
+
+.window-control:active {
+  outline: none !important;
+  box-shadow: none !important;
+  background: none !important;
+  background-color: transparent !important;
+  border: none !important;
+}
+
+/**
+ * Ícone de configurações (engrenagem) no canto superior direito
+ */
+#settings-icon {
+  position: absolute;
+  top: var(--spacing-medium);
+  right: 22px;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--color-off-white);
+  background: none;
+  border: none;
+  padding: var(--spacing-small);
+  transition: color var(--transition-fast);
+}
+
+#settings-icon:hover {
+  color: var(--color-brown-light);
+}
+
+/* ============================================================================
+   MODAIS
+   ============================================================================ */
+
+/**
+ * Container do modal (fundo escuro semi-transparente)
+ * IMPORTANTE: -webkit-app-region: no-drag permite interação completa
+ */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  /* Permite fechar ao clicar no fundo */
+  pointer-events: auto;
+  /* CRÍTICO: Remove o drag do Electron para permitir scroll */
+  -webkit-app-region: no-drag;
+}
+
+/**
+ * Conteúdo do modal (caixa branca centralizada)
+ * Tamanho ajustado para ser proporcional à janela de 600x600px
+ * Com scroll interno quando o conteúdo for muito grande
+ */
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  max-width: 450px;
+  width: 85%;
+  max-height: 80vh;
+  margin: 10vh auto;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: var(--border-radius-medium);
+  padding: 24px 20px;
+  box-shadow: var(--shadow-modal);
+  text-align: center;
+  animation: popIn 0.4s;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* CRÍTICO: Remove o drag do Electron para permitir scroll e clique na scrollbar */
+  -webkit-app-region: no-drag;
+  pointer-events: auto;
+  /* Garante que a scrollbar seja clicável */
+  position: relative;
+  z-index: 1001;
+}
+
+/**
+ * Estilização da scrollbar do modal - Tema Brownie
+ * Compatível com navegadores baseados em Chromium (Electron)
+ */
+.modal-content::-webkit-scrollbar {
+  width: 10px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: rgba(161, 136, 127, 0.1); /* Marrom claro transparente */
+  border-radius: var(--border-radius-small);
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: var(--color-brown-light); /* Marrom claro */
+  border-radius: var(--border-radius-small);
+  border: 2px solid rgba(255, 255, 255, 0.95); /* Borda branca para contraste */
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brown-medium); /* Marrom médio no hover */
+}
+
+.modal-content::-webkit-scrollbar-thumb:active {
+  background: var(--color-brown-dark); /* Marrom escuro quando clicado */
+}
+
+/**
+ * Animação de entrada do modal (efeito "pop")
+ */
+@keyframes popIn {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  80% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ============================================================================
+   FORMULÁRIO DE CONFIGURAÇÕES
+   ============================================================================ */
+
+#settings-form {
+  width: 100%;
+  margin-bottom: var(--spacing-medium);
+}
+
+#settings-form div,
+.settings-ingredient-item {
+  margin-bottom: var(--spacing-small);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+#settings-form label {
+  color: var(--color-brown-dark);
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+#settings-form input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--color-brown-light);
+  border-radius: var(--border-radius-small);
+  font-family: "Fredoka", sans-serif;
+  font-size: var(--font-size-small);
+}
+
+#settings-form input:focus,
+#baking-time-input:focus {
+  outline: 2px solid var(--color-brown-dark);
+  outline-offset: 1px;
+}
+
+/**
+ * Campo de tempo de forno
+ */
+#baking-time-input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--color-brown-light);
+  border-radius: var(--border-radius-small);
+  font-family: "Fredoka", sans-serif;
+  font-size: var(--font-size-small);
+  margin-bottom: var(--spacing-medium);
+}
+
+/**
+ * Botão de salvar configurações
+ */
+#save-settings-btn {
+  background-color: var(--color-brown-dark);
+  color: var(--color-white);
+  margin-top: 18px;
+  border-radius: var(--border-radius-small);
+  padding: 10px 28px;
+  font-size: 1.1em;
+  border: none;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+#save-settings-btn:hover {
+  background: var(--color-brown-medium);
+}
+
+/* ============================================================================
+   MODAL DE SUCESSO
+   ============================================================================ */
+
+/**
+ * Variante do modal com tema de sucesso (verde)
+ */
+.modal-content.success {
+  border: 2px solid var(--color-success-border);
+  background: var(--color-success-bg);
+  color: var(--color-brown-dark);
+  box-shadow: var(--shadow-success);
+  animation: popIn 0.4s;
+}
+
+#success-modal .modal-content button {
+  background: var(--color-brown-dark);
+  color: var(--color-white);
+  margin-top: 18px;
+  border-radius: var(--border-radius-small);
+  padding: 10px 28px;
+  font-size: 1.1em;
+  border: none;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+#success-modal .modal-content button:hover {
+  background: var(--color-brown-medium);
+}
+
+/* ============================================================================
+   ACESSIBILIDADE
+   ============================================================================ */
+
+/**
+ * Melhora o contraste para elementos focados (navegação por teclado)
+ * EXCETO o botão de fechar (X) que não deve ter outline
+ */
+*:focus-visible:not(.window-control) {
+  outline: 2px solid var(--color-brown-dark);
+  outline-offset: 2px;
+}
+
+/**
+ * Esconde elementos visualmente mas mantém para leitores de tela
+ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ============================================================================
+   FIM DO ARQUIVO
+   ============================================================================ */

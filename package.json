@@ -1,0 +1,38 @@
+{
+  "name": "meu-primeiro-brownie",
+  "version": "1.0.0",
+  "description": "Aplicativo desktop de receita de brownie com timer e checklist de ingredientes personalizável",
+  "main": "src/main.js",
+  "author": {
+    "name": "jordaoaq",
+    "email": "jordaoquirino@gmail.com"
+  },
+  "license": "ISC",
+  "keywords": [
+    "electron",
+    "acessibilidade",
+    "aria",
+    "brownie",
+    "receita",
+    "timer",
+    "culinária",
+    "desktop-app"
+  ],
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "dev": "electron . --inspect"
+  },
+  "devDependencies": {
+    "electron": "^31.0.1",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.jordao.meuprimeirobrownie",
+    "productName": "MeuPrimeiroBrownie",
+    "win": {
+      "target": "nsis",
+      "icon": "src/assets/brownie.ico"
+    }
+  }
+}

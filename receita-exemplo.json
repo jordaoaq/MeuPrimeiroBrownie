@@ -1,0 +1,37 @@
+{
+  "ingredients": [
+    {
+      "name": "Cacau em pó",
+      "quantity": "2/3 xícara"
+    },
+    {
+      "name": "Açúcar",
+      "quantity": "2 xícaras"
+    },
+    {
+      "name": "Sal",
+      "quantity": "3/4 colher de chá"
+    },
+    {
+      "name": "Farinha de Trigo",
+      "quantity": "3/4 de xícaras"
+    },
+    {
+      "name": "Ovos (bater com a água)",
+      "quantity": "2 unidades"
+    },
+    {
+      "name": "Água",
+      "quantity": "2 colheres de sopa"
+    },
+    {
+      "name": "Óleo",
+      "quantity": "1/2 xícara"
+    },
+    {
+      "name": "Chocolate quebrado",
+      "quantity": "1 barra"
+    }
+  ],
+  "bakingTimeMinutes": 40
+}
